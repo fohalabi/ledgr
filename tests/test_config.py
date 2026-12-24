@@ -103,3 +103,13 @@ def test_parse_duration_invalid(text):
 
 def test_expand_env_leaves_plain_text():
     assert expand_env("no vars here", {}) == "no vars here"
+
+
+def test_env_in_comments_is_ignored(tmp_path):
+    text = "# set ${NOT_SET} before running\n" + VALID
+    assert load_config(write(tmp_path, text), ENV).database.url == ENV["DB_URL"]
+
+
+def test_env_value_cannot_break_yaml(tmp_path):
+    env = {**ENV, "DB_URL": "x\nrules: []"}
+    assert load_config(write(tmp_path, VALID), env).database.url == "x\nrules: []"
