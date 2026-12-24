@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ledgr"
+dynamic = ["version"]
+description = "Payment integrity monitoring for developers."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+[project.scripts]
+ledgr = "ledgr.cli:app"
+
+[tool.hatch.version]
+path = "src/ledgr/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ledgr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
